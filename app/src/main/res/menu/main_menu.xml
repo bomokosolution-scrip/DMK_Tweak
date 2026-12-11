@@ -1,0 +1,27 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	  <item
+        android:id="@+id/miSetting"
+        android:icon="@drawable/ic_description_white_24dp"
+        android:title="@string/settings_ImportExport">
+		<menu>
+
+	<item
+				android:id="@+id/miSettingImportar"
+				android:icon="@drawable/ic_import"
+				android:title="@string/settings_import" />
+
+	<item
+				android:id="@+id/miSettingExportar"
+				android:icon="@drawable/ic_export"
+				android:title="@string/settings_export" />
+        </menu>
+	</item>
+
+
+	<item
+        android:id="@+id/miLimparConfig"
+        android:title="@string/clear_settings"/>
+
+</menu>

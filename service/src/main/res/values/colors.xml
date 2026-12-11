@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<!-- MDK palette -->
+	<color name="gray_light">#2A3157</color>
+	<color name="blue">#0B1020</color>
+	<color name="blue_light">#151B33</color>
+	<color name="gray">#8B93B8</color>
+	<color name="black_light">#333333</color>
+	<color name="white">#ffffff</color>
+	<color name="red">#FF5470</color>
+	<color name="yellow">#FFD166</color>
+	<color name="green">#2EE59D</color>
+	<color name="main_drawer_bg">#0B1020</color>
+
+	<color name="colorPrimary">#151B33</color>
+	<color name="colorPrimaryDark">#0B1020</color>
+	<color name="colorSecondary">#0B1020</color>
+	<color name="colorAccent">#00D4FF</color>
+	<color name="colorViolet">#7C5CFF</color>
+
+	<color name="textColorPrimary">#FFFFFF</color>
+	<color name="textColorSecondary">#E4E8FA</color>
+	<color name="colorTextEnabled">#B8C0E0</color>
+	<color name="colorTextDisabled">#6B7399</color>
+
+	<color name="colorText">#C9D1F0</color>
+	<color name="colorPrimaryBackground">#0B1020</color>
+	<color name="colorSecondaryBackground">#151B33</color>
+	<color name="colorCard">#1B2243</color>
+
+	<color name="green_800">#151B33</color>
+	<color name="green_900">#0B1020</color>
+	<color name="gr_900">#FF2EE59D</color>
+	<color name="ic_launcher_background">#0A3C46</color>
+
+</resources>

@@ -1,0 +1,28 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<item
+		android:id="@+id/miSettings"
+		android:icon="@drawable/ic_settings"
+		android:title="Settings"/>
+	
+	<item
+        android:id="@+id/login"
+		android:icon="@drawable/ic_account_edit"
+		android:title="Account"/>
+	
+	<item
+		android:id="@+id/payloadGenerator"
+		android:icon="@drawable/ic_gen"
+		android:title="PayloadGen"/>
+
+	<item
+		android:id="@+id/item1"
+		android:icon="@drawable/ic_cloud_black_24dp"
+		android:title="Speedtest"/>
+
+
+	<item
+        android:id="@+id/miExit"
+		android:icon="@drawable/ic_exit_to_app"
+        android:title="Exit"/>
+</menu>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+	<item android:state_pressed="true">
+		<shape>
+			<gradient android:startColor="#5B3FE0" android:endColor="#00A8CC" android:angle="0"/>
+			<corners android:radius="14dp"/>
+		</shape>
+	</item>
+	<item android:state_enabled="false">
+		<shape>
+			<solid android:color="#2A3157"/>
+			<corners android:radius="14dp"/>
+		</shape>
+	</item>
+	<item>
+		<shape>
+			<gradient android:startColor="#7C5CFF" android:endColor="#00D4FF" android:angle="0"/>
+			<corners android:radius="14dp"/>
+		</shape>
+	</item>
+</selector>

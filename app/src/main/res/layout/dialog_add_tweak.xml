@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="#7394B3">
+    <LinearLayout android:orientation="vertical" android:padding="16dp"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <TextView android:text="Add Tweak" android:textSize="24sp" android:fontFamily="monospace"
+            android:textColor="#FFFFFF" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Tweak Name" android:textColor="#FFFFFF" android:layout_marginTop="12dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/tw_name" android:inputType="textPersonName" android:textColor="#FFFFFF"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Tweak Message" android:textColor="#FFFFFF" android:layout_marginTop="12dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/tw_message" android:hint="Optional (HTML supported)" android:textSize="14sp"
+            android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Tweak Mode" android:textColor="#FFFFFF" android:layout_marginTop="12dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <Spinner android:id="@+id/tw_mode" android:layout_width="match_parent" android:layout_height="48dp"/>
+
+        <LinearLayout android:id="@+id/tw_sni_box" android:orientation="vertical" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="SNI Host" android:textColor="#FFFFFF"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <EditText android:id="@+id/tw_sni" android:hint="Ex: m.google.com" android:inputType="textUri"
+                android:textColor="#FFFFFF" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/tw_payload_box" android:orientation="vertical" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="Payload" android:textColor="#FFFFFF"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <EditText android:id="@+id/tw_payload" android:inputType="textMultiLine" android:textColor="#FFFFFF"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/tw_proxy_box" android:orientation="vertical" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="Proxy (host:port)" android:textColor="#FFFFFF"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <EditText android:id="@+id/tw_proxy" android:inputType="textUri" android:textColor="#FFFFFF"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/tw_dns_box" android:orientation="vertical" android:visibility="gone"
+            android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:text="Domaine NS (ex: ns.exemple.com)" android:textColor="#FFFFFF"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <EditText android:id="@+id/tw_nameserver" android:inputType="textUri" android:textColor="#FFFFFF"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+            <TextView android:text="Clé publique (hex)" android:textColor="#FFFFFF"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <EditText android:id="@+id/tw_pubkey" android:textColor="#FFFFFF"
+                android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <TextView android:text="Extras" android:textColor="#FFFFFF" android:layout_marginTop="16dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <CheckBox android:id="@+id/tw_expire" android:text="Set Expiration Date" android:textColor="#FFFFFF"
+            android:buttonTint="#E8002D" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/tw_date" android:text="Choisir la date" android:visibility="gone"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <CheckBox android:id="@+id/tw_hwid" android:text="HWID Lock" android:textColor="#FFFFFF"
+            android:buttonTint="#E8002D" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <CheckBox android:id="@+id/tw_pwlock" android:text="Password Lock" android:textColor="#FFFFFF"
+            android:buttonTint="#E8002D" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/tw_password" android:hint="Mot de passe" android:visibility="gone"
+            android:inputType="textPassword" android:textColor="#FFFFFF"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <CheckBox android:id="@+id/tw_mobile" android:text="Mobile Data Only" android:textColor="#FFFFFF"
+            android:buttonTint="#E8002D" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <CheckBox android:id="@+id/tw_root" android:text="Block Rooted Devices" android:textColor="#FFFFFF"
+            android:buttonTint="#E8002D" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/tw_save" android:text="SAVE" android:textColor="#FFFFFF"
+            android:backgroundTint="#00B060" android:layout_marginTop="12dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>
