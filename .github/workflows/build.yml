@@ -23,10 +23,11 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: stable
+          cache: false
 
       - name: Build dnstt-client (SLOWDNS/FASTDNS)
         run: |
-          git clone --depth 1 https://www.bamsoftware.com/git/dnstt.git /tmp/dnstt
+          git clone https://www.bamsoftware.com/git/dnstt.git /tmp/dnstt
           cd /tmp/dnstt
           for t in "arm64 arm64-v8a" "arm armeabi-v7a" "amd64 x86_64"; do
             set -- $t
