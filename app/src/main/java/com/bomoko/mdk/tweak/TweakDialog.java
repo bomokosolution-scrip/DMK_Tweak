@@ -2,6 +2,7 @@ package com.bomoko.mdk.tweak;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,7 +24,6 @@ public class TweakDialog {
         final CheckBox cExp = v.findViewById(R.id.tw_expire), cHw = v.findViewById(R.id.tw_hwid),
                 cPw = v.findViewById(R.id.tw_pwlock), cMob = v.findViewById(R.id.tw_mobile),
                 cRoot = v.findViewById(R.id.tw_root);
-        final Button dateBtn = v.findViewById(R.id.tw_date);
         final long[] expireAt = {0};
 
         final View lSni = v.findViewById(R.id.tw_sni_box), lPay = v.findViewById(R.id.tw_payload_box),
@@ -45,20 +45,29 @@ public class TweakDialog {
             @Override public void onNothingSelected(AdapterView<?> p) {}
         });
 
-        cExp.setOnCheckedChangeListener((b, on) -> dateBtn.setVisibility(on ? View.VISIBLE : View.GONE));
-        cPw.setOnCheckedChangeListener((b, on) -> pass.setVisibility(on ? View.VISIBLE : View.GONE));
-        dateBtn.setOnClickListener(x -> {
-            Calendar c = Calendar.getInstance();
-            new DatePickerDialog(ctx, (dp, y, m, d) -> {
-                Calendar e = Calendar.getInstance();
-                e.set(y, m, d, 23, 59, 59);
-                expireAt[0] = e.getTimeInMillis();
-                dateBtn.setText(d + "/" + (m + 1) + "/" + y);
-            }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show();
+        cExp.setOnClickListener(x -> {
+            if (!cExp.isChecked()) {
+                expireAt[0] = 0;
+                cExp.setText("Set Expiration Date");
+                return;
+            }
+            final Calendar c = Calendar.getInstance();
+            DatePickerDialog dp = new DatePickerDialog(ctx, (view, y, m, d) -> {
+                new TimePickerDialog(ctx, (tv, h, min) -> {
+                    Calendar e = Calendar.getInstance();
+                    e.set(y, m, d, h, min, 0);
+                    expireAt[0] = e.getTimeInMillis();
+                    cExp.setText(String.format(java.util.Locale.US, "Expiration: %04d-%02d-%02d-%02d-%02d", y, m + 1, d, h, min));
+                }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), false).show();
+            }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH));
+            dp.setOnCancelListener(di -> { cExp.setChecked(false); expireAt[0] = 0; });
+            dp.show();
         });
+        cPw.setOnCheckedChangeListener((b, on) -> pass.setVisibility(on ? View.VISIBLE : View.GONE));
 
         v.findViewById(R.id.tw_save).setOnClickListener(x -> {
             if (name.getText().toString().trim().isEmpty()) { name.setError("Requis"); return; }
+            if (cExp.isChecked() && expireAt[0] == 0) { Toast.makeText(ctx, "Choisissez la date d'expiration", Toast.LENGTH_SHORT).show(); return; }
             Tweak t = new Tweak();
             t.name = name.getText().toString().trim();
             t.message = msg.getText().toString();
